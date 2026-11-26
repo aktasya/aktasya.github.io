@@ -3,104 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yasmin Aktas – Portfolio</title>
-<meta name="description" content="Persönliche Übersicht, Lebenslauf und GitHub-Projekte von Yasmin Aktas.">
+<title>Yasmin Aktas – PhD student at MDC</title>
+<meta name="description" content="Persönliche Seite von Yasmin Aktas, PhD student at MDC: Lebenslauf, Kenntnisse und GitHub-Projekte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #eef1f4;
+    --bg: #f4f6fb;
     --surface: #ffffff;
-    --ink: #14202b;
-    --muted: #55626f;
-    --line: #d3dae1;
-    --accent: #2347d6;
-    --accent-ink: #ffffff;
-    --mark: #f2d54b;
+    --ink: #1b2340;
+    --muted: #5d6786;
+    --line: #dde2f0;
+    --teal: #0b9a9a;
+    --violet: #6a4ad8;
+    --side-1: #1b2340;
+    --side-2: #3a2c7a;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1720; --surface: #172230; --ink: #e8edf2; --muted: #9aa8b5;
-      --line: #28384a; --accent: #7f9bff; --accent-ink: #0f1720; --mark: #d9bc2e;
+    :root {
+      --bg: #11152a; --surface: #1a2040; --ink: #e9ecf8; --muted: #a3acc9;
+      --line: #2b3360; --teal: #3fd0cf; --violet: #a28bff;
       color-scheme: dark;
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  a { color: var(--accent); }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); }
+  a { color: var(--violet); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
 
-  .wrap {
-    max-width: 1080px; margin: 0 auto; padding: 48px 24px;
-    display: grid; grid-template-columns: 280px 1fr; gap: 56px;
+  .layout { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+
+  /* Seitenleiste */
+  aside {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    padding: 56px 40px; color: #eef0fb;
+    background: linear-gradient(165deg, var(--side-1) 0%, var(--side-2) 100%);
+    display: flex; flex-direction: column;
   }
-  aside { position: sticky; top: 48px; align-self: start; }
+  .molecule { position: absolute; right: -70px; bottom: -50px; width: 340px; opacity: .22; pointer-events: none; }
   .avatar {
-    width: 112px; height: 112px; border-radius: 50%; background: var(--accent);
-    color: var(--accent-ink); display: grid; place-items: center;
-    font: 700 40px/1 Georgia, serif; margin-bottom: 20px; overflow: hidden;
+    width: 120px; height: 120px; border-radius: 50%; overflow: hidden;
+    display: grid; place-items: center; margin-bottom: 28px;
+    font: 500 44px/1 var(--serif); color: #fff;
+    background: linear-gradient(135deg, var(--teal), var(--violet));
+    box-shadow: 0 0 0 6px rgba(255,255,255,.12);
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  h1 { font: 700 34px/1.15 Georgia, "Times New Roman", serif; margin: 0 0 6px; }
-  .role { color: var(--muted); margin: 0 0 24px; }
-  nav ul, .links { list-style: none; padding: 0; margin: 0 0 24px; }
-  nav li { margin: 6px 0; }
-  nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
-  nav a:hover { border-bottom-color: var(--mark); }
-  .links li { margin: 4px 0; }
-
-  section { margin-bottom: 64px; scroll-margin-top: 32px; }
-  h2 { font: 700 26px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 20px;
-       background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 92%, transparent 92%);
-       display: inline; padding: 0 2px; }
-  .section-head { margin-bottom: 20px; }
-  p { max-width: 62ch; margin: 0 0 14px; }
-
-  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
-  .timeline li { position: relative; padding: 0 0 28px 24px; }
-  .timeline li::before {
-    content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px;
-    border-radius: 50%; background: var(--accent);
+  h1 { font: 700 38px/1.1 var(--serif); margin: 0 0 10px; letter-spacing: -.01em; }
+  .role { margin: 0 0 36px; color: #b9c0e6; font-size: 18px; }
+  nav ul { list-style: none; padding: 0; margin: 0 0 32px; }
+  nav li { margin: 4px 0; }
+  nav a {
+    color: #eef0fb; text-decoration: none; display: inline-block; padding: 4px 0;
+    border-bottom: 2px solid transparent; transition: border-color .2s, color .2s;
   }
-  .timeline h3 { margin: 0; font-size: 18px; }
-  .timeline .when { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
-  .timeline p { margin-bottom: 0; }
+  nav a:hover { border-bottom-color: var(--teal); }
+  .social { display: flex; gap: 10px; flex-wrap: wrap; position: relative; }
+  .social a {
+    color: #fff; text-decoration: none; font-weight: 500; font-size: 15px;
+    padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.22); transition: background .2s;
+  }
+  .social a:hover { background: rgba(255,255,255,.24); }
+  aside a:focus-visible { outline-color: #fff; }
 
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .tags li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; font-size: 15px; }
+  /* Inhalt */
+  main { padding: 72px 64px 48px; max-width: 880px; }
+  section { margin-bottom: 80px; scroll-margin-top: 40px; }
+  h2 { font: 700 32px/1.2 var(--serif); margin: 0 0 24px; letter-spacing: -.01em; }
+  h2::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin-top: 12px;
+              background: linear-gradient(90deg, var(--teal), var(--violet)); }
+  p { max-width: 62ch; margin: 0 0 16px; }
+  .lead { font: 500 22px/1.5 var(--serif); max-width: 34ch; }
 
-  .repos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .repo { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; }
-  .repo h3 { margin: 0 0 6px; font-size: 18px; overflow-wrap: anywhere; }
+  .timeline { list-style: none; margin: 0 0 28px; padding: 0 0 0 28px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
+                      background: linear-gradient(var(--teal), var(--violet)); border-radius: 2px; }
+  .timeline li { position: relative; padding-bottom: 28px; }
+  .timeline li::before { content: ""; position: absolute; left: -28px; top: 7px; width: 14px; height: 14px;
+                         border-radius: 50%; background: var(--surface); border: 3px solid var(--teal); }
+  .timeline h3 { margin: 0; font: 600 19px/1.4 var(--sans); }
+  .when { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
+  .timeline p:last-child { margin-bottom: 0; }
+
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 999px; font-weight: 600; text-decoration: none;
+         color: #fff; background: linear-gradient(90deg, var(--teal), var(--violet)); transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .tags li { padding: 6px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
+
+  .repos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .repo { background: var(--surface); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column;
+          border: 1px solid var(--line); border-left: 5px solid var(--teal); transition: transform .2s, border-color .2s; }
+  .repo:hover { transform: translateY(-3px); border-left-color: var(--violet); }
+  .repo h3 { margin: 0 0 8px; font: 600 18px/1.3 var(--sans); overflow-wrap: anywhere; }
   .repo p { color: var(--muted); font-size: 15px; flex: 1; }
-  .repo .meta { font-size: 14px; color: var(--muted); display: flex; gap: 14px; margin: 0; }
+  .meta { margin: 0; display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
   .note { color: var(--muted); font-size: 15px; }
-
-  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 10px 18px;
-         border-radius: 8px; text-decoration: none; font-weight: 600; }
-  .btn:hover { filter: brightness(1.1); }
 
   footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
 
-  @media (max-width: 800px) {
-    .wrap { grid-template-columns: 1fr; gap: 32px; padding: 32px 20px; }
-    aside { position: static; }
-    nav ul { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; padding: 40px 24px; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    main { padding: 48px 24px 32px; }
+    .molecule { width: 240px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .repo, nav a, .social a { transition: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="layout">
 
   <aside>
-    <div class="avatar" aria-hidden="true">DN</div>
-    <!-- Eigenes Foto: <div class="avatar"><img src="foto.jpg" alt="Foto von Dein Name"></div> -->
-    <h1>Dein Name</h1>
-    <p class="role">Deine Berufsbezeichnung · Berlin</p>
+    <!-- dekoratives Molekül-Motiv -->
+    <svg class="molecule" viewBox="0 0 300 300" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true">
+      <polygon points="150,30 232,78 232,172 150,220 68,172 68,78"/>
+      <polygon points="232,172 314,220 314,314 232,362 150,314 150,220" transform="translate(-70 -70)"/>
+      <line x1="150" y1="30" x2="150" y2="-30"/><line x1="68" y1="78" x2="0" y2="40"/>
+      <circle cx="150" cy="30" r="9" fill="#fff"/><circle cx="232" cy="78" r="9" fill="#fff"/>
+      <circle cx="232" cy="172" r="9" fill="#fff"/><circle cx="150" cy="220" r="9" fill="#fff"/>
+      <circle cx="68" cy="172" r="9" fill="#fff"/><circle cx="68" cy="78" r="9" fill="#fff"/>
+    </svg>
+
+    <div class="avatar" aria-hidden="true">YA</div>
+    <!-- Eigenes Foto: <div class="avatar"><img src="foto.jpg" alt="Foto von Yasmin Aktas"></div> -->
+    <h1>Yasmin Aktas</h1>
+    <p class="role">PhD student at MDC</p>
 
     <nav aria-label="Seitenabschnitte">
       <ul>
@@ -112,87 +151,84 @@
       </ul>
     </nav>
 
-    <ul class="links">
-      <li><a href="https://github.com/aktasya">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/yasmin-aktas-molmed">LinkedIn</a></li>
-      <li><a href="mailto:yasmin.aktas@mdc-berlin.de">E-Mail</a></li>
-    </ul>
+    <div class="social">
+      <a href="https://github.com/DEIN-GITHUB-NAME">GitHub</a>
+      <a href="https://www.linkedin.com/in/yasmin-aktas-molmed">LinkedIn</a>
+    </div>
   </aside>
 
   <main>
     <section id="about">
-      <div class="section-head"><h2>Über mich</h2></div>
-      <p>Hallo, ich bin Yasmin. Ich bin in der Molekularen Kardiologie tätig und arbeite mit großen Datensätzen zu Transkriptomik und Proteomik.</p>
+      <h2>Über mich</h2>
+      <p class="lead">Ich forsche als Doktorandin am MDC.</p>
+      <p>Hier schreibst du zwei bis drei Sätze über dein Forschungsthema, deine Methoden und was dich daran begeistert.</p>
       <p>Auf dieser Seite findest du meinen Lebenslauf, meine Kenntnisse und eine Auswahl meiner GitHub-Projekte.</p>
     </section>
 
     <section id="cv">
-      <div class="section-head"><h2>Lebenslauf</h2></div>
+      <h2>Lebenslauf</h2>
       <ol class="timeline">
         <li>
-          <h3>Aktuelle Position / Tätigkeit</h3>
-          <p class="when">Firma, Ort · 2024 – heute</p>
-          <p>Kurze Beschreibung deiner Aufgaben und Erfolge.</p>
+          <h3>PhD student</h3>
+          <p class="when">MDC · 2024 – heute</p>
+          <p>Kurze Beschreibung deines Projekts und deiner Aufgaben.</p>
         </li>
         <li>
-          <h3>Vorherige Position</h3>
-          <p class="when">Firma, Ort · 2021 – 2024</p>
-          <p>Kurze Beschreibung deiner Aufgaben und Erfolge.</p>
+          <h3>Master of Science, Molekulare Medizin</h3>
+          <p class="when">Universität, Ort · 2021 – 2023</p>
+          <p>Schwerpunkte und Titel der Masterarbeit.</p>
         </li>
         <li>
-          <h3>Studium / Ausbildung</h3>
-          <p class="when">Hochschule, Ort · 2017 – 2021</p>
-          <p>Abschluss und Schwerpunkte.</p>
+          <h3>Bachelor of Science</h3>
+          <p class="when">Universität, Ort · 2018 – 2021</p>
+          <p>Fach und Schwerpunkte.</p>
         </li>
       </ol>
-      <!-- Optional: PDF-Lebenslauf ins Repository legen und verlinken -->
       <a class="btn" href="lebenslauf.pdf">Lebenslauf als PDF</a>
     </section>
 
     <section id="skills">
-      <div class="section-head"><h2>Kenntnisse</h2></div>
+      <h2>Kenntnisse</h2>
       <ul class="tags">
-        <li>HTML &amp; CSS</li>
-        <li>JavaScript</li>
+        <li>Molekularbiologie</li>
+        <li>Datenanalyse</li>
         <li>Python</li>
+        <li>R</li>
         <li>Git &amp; GitHub</li>
-        <li>Deutsch (Muttersprache)</li>
-        <li>Englisch (fließend)</li>
+        <li>Deutsch</li>
+        <li>Englisch</li>
       </ul>
     </section>
 
     <section id="projects">
-      <div class="section-head"><h2>Projekte auf GitHub</h2></div>
+      <h2>Projekte auf GitHub</h2>
       <div id="repos" class="repos" aria-live="polite">
         <p class="note">Repositories werden geladen …</p>
       </div>
-      <p class="note" style="margin-top:16px">
+      <p class="note" style="margin-top:18px">
         Alle Projekte findest du auf <a href="https://github.com/DEIN-GITHUB-NAME?tab=repositories">meinem GitHub-Profil</a>.
       </p>
     </section>
 
     <section id="contact">
-      <div class="section-head"><h2>Kontakt</h2></div>
-      <p>Schreib mir gern: <a href="mailto:deine@email.de">deine@email.de</a></p>
+      <h2>Kontakt</h2>
+      <p>Am besten erreichst du mich über <a href="https://www.linkedin.com/in/yasmin-aktas-molmed">LinkedIn</a>.</p>
     </section>
 
-    <footer>© <span id="year"></span> Dein Name</footer>
+    <footer>© <span id="year"></span> Yasmin Aktas</footer>
   </main>
 </div>
 
 <script>
   // ▼ Hier deinen GitHub-Benutzernamen eintragen
   const GITHUB_USER = "DEIN-GITHUB-NAME";
-  // Repositories, die nicht angezeigt werden sollen (z. B. dieses Repo selbst)
   const HIDE = [GITHUB_USER.toLowerCase() + ".github.io"];
 
   document.getElementById("year").textContent = new Date().getFullYear();
-
   const box = document.getElementById("repos");
 
-  function esc(s) {
-    return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  }
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   async function loadRepos() {
     try {
@@ -201,7 +237,6 @@
       const repos = (await res.json())
         .filter(r => !r.fork && !HIDE.includes(r.name.toLowerCase()))
         .slice(0, 6);
-
       if (!repos.length) {
         box.innerHTML = '<p class="note">Noch keine öffentlichen Repositories vorhanden.</p>';
         return;
@@ -210,10 +245,7 @@
         <article class="repo">
           <h3><a href="${esc(r.html_url)}">${esc(r.name)}</a></h3>
           <p>${esc(r.description || "Keine Beschreibung vorhanden.")}</p>
-          <p class="meta">
-            ${r.language ? `<span>${esc(r.language)}</span>` : ""}
-            <span>★ ${r.stargazers_count}</span>
-          </p>
+          <p class="meta">${r.language ? `<span>${esc(r.language)}</span>` : ""}<span>★ ${r.stargazers_count}</span></p>
         </article>`).join("");
     } catch (e) {
       box.innerHTML = '<p class="note">Die Repositories konnten gerade nicht geladen werden. Du findest sie auf meinem GitHub-Profil.</p>';
